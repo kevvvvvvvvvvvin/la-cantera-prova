@@ -1,0 +1,54 @@
+# Pubblicazione DI PROVA su GitHub Pages: le due versioni affiancate,
+# con il tag noindex su ogni pagina (i motori di ricerca non le indicizzano).
+# Parte a ogni push sul ramo main, o a mano da Actions → "Run workflow".
+# Struttura dal template ufficiale nextjs/deploy-github-pages.
+name: Anteprima su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build delle due versioni (corsivo ed emblema)
+        run: node script/anteprima.mjs --build
+        env:
+          PREFISSO: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_PROVA: "1"
+          NEXT_PUBLIC_SITO_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_TELEMETRY_DISABLED: "1"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: anteprima
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # solo la pubblicazione ha i permessi per scrivere su Pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

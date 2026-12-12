@@ -1,0 +1,213 @@
+/* =========================================================================
+   La Cantera · design system v1 (fase 05, 12/12/2026)
+   Direzione A "il menu": bianco e nero, stile del menu cartaceo.
+   Questo file è la fonte unica di token e componenti. Regole e motivazioni
+   in DESIGN.md. Non aggiungere colori, font o componenti fuori da qui.
+   ========================================================================= */
+
+/* ---------- 1. Token ---------- */
+:root{
+  color-scheme:light;
+
+  /* Colore: solo inchiostro e carta, come il menu stampato */
+  --nero:#000;          /* testo, disegni, pulsanti pieni, filetti */
+  --carta:#fff;         /* fondo unico del sito */
+  --grigio:#5c5c5c;     /* solo testo secondario lungo (contrasto 6,7:1 su bianco) */
+  --grana:#e9e9e6;      /* solo segnaposto sotto le foto in caricamento */
+
+  /* Tipografia: una famiglia monospace a larghezza variabile.
+     ABC Walter Neue Mono è il font dei menu (serve licenza web Dinamo);
+     Martian Mono (SIL OFL) è il sostituto gratuito in uso. */
+  --font:"ABC Walter Neue Mono",var(--font-martian),"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+  --larghezza-testo:87.5;   /* corpo e piatti */
+  --larghezza-firma:100;    /* firma di copertina, piè di pagina */
+  --larghezza-titolo:112.5; /* titoli tra losanghe */
+  --peso-prezzo:300; --peso-testo:400; --peso-piatto:700; --peso-titolo:800;
+
+  /* Scala: base 15/16 px, rapporto circa 1,25 */
+  --t-mini:12px;                         /* piè di pagina, didascalie */
+  --t-nota:13px;                         /* note, informazioni legali */
+  --t-testo:15px;                        /* corpo, piatti (16 px da 760 px) */
+  --t-sottotitolo:clamp(17px,2.4vw,21px);
+  --t-sezione:clamp(18px,3.4vw,27px);    /* titoli di sezione del menu */
+  --t-pagina:clamp(22px,5vw,40px);       /* titoli di pagina */
+  --t-firma:clamp(16px,2.1vw,30px);      /* "la cantera / da cenare" in copertina */
+  --interlinea:1.6; --interlinea-titoli:1.1;
+  --spaziatura-titoli:.06em;
+
+  /* Spazi: multipli di 4 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px;
+
+  /* Griglia */
+  --colonna:46rem;                 /* la "pagina A5" */
+  --larga:86rem;                   /* colonna + disegni ai lati */
+  --margine:max(1.25rem,4vw);
+
+  /* Linee */
+  --filo:2px;            /* filetti, bordi pulsanti */
+  --filo-disegnato:2.5px;/* nuvolette e cartigli */
+
+  /* Movimento */
+  --tremolio:.75s;       /* disegni: 3 pose al secondo circa */
+  --rapido:150ms;
+  --curva:cubic-bezier(.2,0,0,1);
+  /* fase 08: uscita decisa per entrate e tratti di penna, durate del sistema di movimento */
+  --uscita:cubic-bezier(.23,1,.32,1);
+  --tratto:200ms;       /* sottolineatura a penna al passaggio */
+  --entrata:220ms;      /* pagina nuova dopo un collegamento interno */
+  --firma:800ms;        /* firma e logo scritti a penna, una volta per visita */
+  --scrittura:cubic-bezier(.77,0,.175,1); /* la penna parte e si ferma piano: movimento sullo schermo */
+}
+@media(min-width:760px){:root{--t-testo:16px}}
+
+/* ---------- 2. Base ---------- */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--carta);color:var(--nero);font-family:var(--font);font-size:var(--t-testo);line-height:var(--interlinea);font-variation-settings:"wdth" var(--larghezza-testo);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
+::selection{background:var(--nero);color:var(--carta)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 3. Elementi grafici proprietari ---------- */
+/* Losanga doppia (titoli) e losanga piena (prezzi, elenchi): dal menu */
+.losanga,.tit::before,.tit::after{content:"";flex:none;width:.85em;height:.6em;background:var(--nero);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 30%,24% 50%,50% 70%,76% 50%,50% 30%)}
+.punto,.prezzo::before,.prezzo::after,.elenco>li::before{content:"";flex:none;width:.55em;height:.55em;background:var(--nero);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* Titolo di sezione: ◇ titolo ◇ */
+.tit{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin:0 0 var(--s6);font-size:var(--t-sezione);font-weight:var(--peso-titolo);line-height:var(--interlinea-titoli);font-variation-settings:"wdth" var(--larghezza-titolo);letter-spacing:var(--spaziatura-titoli);text-align:center;text-wrap:balance}
+.tit.pagina{font-size:var(--t-pagina)}
+
+/* Piè di pagina del menu, usato come separatore tra "pagine" */
+.folio{display:flex;justify-content:space-between;align-items:center;width:min(var(--colonna),100% - 2.5rem);margin:var(--s8) auto var(--s6);font-size:var(--t-mini);font-weight:var(--peso-titolo);font-variation-settings:"wdth" var(--larghezza-firma);letter-spacing:.02em}
+.folio b{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--nero);color:var(--carta)}
+
+/* Firma sottolineata a mano (copertina) */
+.firma{position:relative;display:inline-block;padding-bottom:.35rem;font-size:var(--t-firma);font-weight:var(--peso-titolo);font-variation-settings:"wdth" var(--larghezza-firma)}
+.firma::after{content:"";position:absolute;left:-.3em;right:-.6em;bottom:0;height:.5em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 4c25 1 60 2 92 1 9 0 16 0 22 1 2 0 3 2 1 3' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+
+/* Nuvoletta: testi "parlati" (noi, inviti) */
+.nuvola{position:relative;margin:0;border:var(--filo-disegnato) solid var(--nero);border-radius:46% 52% 48% 50%/38% 40% 44% 42%;padding:3.2rem 3rem 3.4rem;font-weight:var(--peso-piatto);line-height:1.45;transform:rotate(-2.5deg)}
+.nuvola::after{content:"";position:absolute;right:16%;bottom:-22px;width:30px;height:30px;border-right:var(--filo-disegnato) solid var(--nero);border-bottom:var(--filo-disegnato) solid var(--nero);border-radius:0 0 80% 0;transform:rotate(18deg);background:var(--carta)}
+.nuvola p{margin:0 0 .6em}.nuvola p:last-child{margin:0}
+
+/* Bolla: voce breve (pane, serate) */
+.bolla{display:inline-block;border:var(--filo-disegnato) solid var(--nero);border-radius:2rem;padding:.8rem 1.2rem;font-weight:var(--peso-piatto);text-align:center}
+
+/* Cartiglio: avviso ruotato, come "tutti i giorni trovate…" */
+.cartiglio{display:inline-block;border:var(--filo-disegnato) solid var(--nero);padding:.9rem 1.2rem;font-weight:var(--peso-titolo);font-variation-settings:"wdth" var(--larghezza-titolo);transform:rotate(3deg);max-width:26rem}
+
+/* Disegno a pennarello: tremolio a scatti, come i video del locale */
+.disegno{animation:tremolio var(--tremolio) steps(1) infinite}
+@keyframes tremolio{0%{transform:translate(0,0) rotate(0)}33%{transform:translate(.6px,-.5px) rotate(-.35deg)}66%{transform:translate(-.5px,.4px) rotate(.3deg)}}
+
+/* ---------- 4. Componenti ---------- */
+/* Pulsanti */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:.55rem 1.1rem;border:var(--filo) solid var(--nero);background:var(--nero);color:var(--carta);font:inherit;font-weight:var(--peso-piatto);text-decoration:none;cursor:pointer;transition:background var(--rapido) var(--curva),color var(--rapido) var(--curva)}
+@media(hover:hover){.btn:hover{background:var(--carta);color:var(--nero)}} /* solo con puntatore: al tocco non resta invertito */
+.btn:active{transform:translateY(1px)}
+.btn.vuoto{background:var(--carta);color:var(--nero)}
+@media(hover:hover){.btn.vuoto:hover{background:var(--nero);color:var(--carta)}}
+.btn[aria-pressed=true]{background:var(--nero);color:var(--carta)}
+.btn[aria-pressed=false]{background:var(--carta);color:var(--nero)}
+.btn[disabled]{border-style:dashed;background:var(--carta);color:var(--grigio);cursor:not-allowed}
+
+/* Scelta del servizio (pranzo / cena) */
+.scelta{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s2)}
+
+/* Piatto e prezzo: ◆ 11.00 ◆ */
+.piatti{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem;text-align:center}
+.piatti p{margin:0 auto;max-width:40ch;font-weight:var(--peso-piatto);text-wrap:balance}
+.prezzo{display:flex;justify-content:space-between;align-items:center;max-width:30rem;margin:.35rem auto 0;font-weight:var(--peso-prezzo);font-variant-numeric:tabular-nums}
+.nota{text-align:center;font-size:var(--t-nota);margin:var(--s4) 0 0}
+
+/* Vista elenco (da B): menu scansionabile su due colonne, desktop */
+.listino{columns:2 20rem;column-gap:var(--s7)}
+.listino section{break-inside:avoid;margin-bottom:var(--s6)}
+.listino h3{font-size:var(--t-testo);font-weight:var(--peso-titolo);margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:var(--filo) solid var(--nero)}
+.listino ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.listino li{display:grid;grid-template-columns:1fr auto;gap:var(--s4);align-items:baseline}
+.listino li span:last-child{font-weight:var(--peso-piatto);font-variant-numeric:tabular-nums}
+
+/* Momenti della giornata (da B): pranzo, aperitivo, cena, dopo teatro */
+.momenti{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--filo) solid var(--nero)}
+.momenti li{padding:var(--s4) var(--s4) var(--s4) 0}
+.momenti li+li{border-left:var(--filo) solid var(--nero);padding-left:var(--s4)}
+.momenti strong{display:block;font-weight:var(--peso-titolo);font-variation-settings:"wdth" var(--larghezza-titolo)}
+.momenti span{font-size:var(--t-nota)}
+.momenti .ora{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.momenti{grid-template-columns:1fr 1fr}.momenti li:nth-child(3){border-left:0;padding-left:0}.momenti li:nth-child(n+3){border-top:var(--filo) solid var(--nero)}}
+
+/* Elenco con losanghe piene (serate, informazioni) */
+.elenco{list-style:none;margin:0;padding:0}
+.elenco>li{display:flex;gap:var(--s3);align-items:baseline;padding:.85rem 0;border-bottom:var(--filo) solid var(--nero);font-weight:var(--peso-piatto)}
+.elenco small{display:block;font-weight:var(--peso-testo);font-size:var(--t-nota)}
+
+/* Formazione dei dolci (da C): maglie numerate, nero pieno */
+.formazione{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s4);text-align:center}
+.formazione li{display:grid;justify-items:center;gap:var(--s2);font-weight:var(--peso-piatto);font-size:var(--t-nota);line-height:1.35}
+/* posizioni della carta originale: 9 in alto; 11, 8, 10 al centro; 6 in basso */
+.formazione li:nth-child(1){grid-area:1/2}.formazione li:nth-child(2){grid-area:2/1}.formazione li:nth-child(3){grid-area:2/2}.formazione li:nth-child(4){grid-area:2/3}.formazione li:nth-child(5){grid-area:3/2}
+.maglia{position:relative;width:4.2rem;aspect-ratio:1;background:var(--nero);color:var(--carta);display:grid;place-items:center;font-weight:var(--peso-titolo);font-variation-settings:"wdth" 75;font-size:26px;clip-path:polygon(22% 0,38% 6%,62% 6%,78% 0,100% 18%,88% 38%,80% 34%,80% 100%,20% 100%,20% 34%,12% 38%,0 18%)}
+.capitano{display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--nero);color:var(--carta);font-weight:var(--peso-titolo);font-size:var(--t-mini)}
+
+/* Figurina (da C): piatto in evidenza, foto + nome + prezzo; niente rotazioni */
+/* senza cornice (richiesta del committente): foto e video nudi, a filo, passo stretto */
+.figurine{list-style:none;margin:0;padding:0 0 var(--s4);display:grid;grid-auto-flow:column;grid-auto-columns:clamp(13rem,24vw,18rem);gap:var(--s2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.figurine::-webkit-scrollbar{display:none}
+.figurina{scroll-snap-align:start}
+.figurina img,.figurina video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--grana)}
+.figurina strong{display:block;margin:var(--s2) 0 var(--s1);line-height:1.25}
+.figurina span{font-weight:var(--peso-prezzo)}
+
+/* Foto incollate: tre verticali, quella centrale sfalsata */
+.incollate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem)}
+.incollate figure{margin:0}
+.incollate figure:nth-child(2){margin-top:2.5rem}
+.incollate img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--grana)}
+.incollate figcaption{font-size:var(--t-mini);margin-top:var(--s2)}
+@media(max-width:760px){.incollate{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.incollate figure{scroll-snap-align:center}.incollate figure:nth-child(2){margin-top:0}}
+
+/* Striscia a fumetti 2×2 */
+.striscia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+
+/* Dato da confermare: visibile, mai nascosto */
+.manca{border:var(--filo) dashed var(--nero);padding:var(--s4) var(--s5);font-size:var(--t-nota)}
+
+/* Dati pratici: dove, orari, telefono */
+.dati{margin:0;display:grid;gap:var(--s5)}
+.dati dt{font-weight:var(--peso-titolo);font-variation-settings:"wdth" var(--larghezza-titolo)}
+.dati dd{margin:var(--s1) 0 0}
+.orari{display:grid;grid-template-columns:auto auto;gap:2px var(--s4);justify-content:start;font-variant-numeric:tabular-nums}
+.orari .oggi{font-weight:var(--peso-titolo)}
+
+/* Testata, sommario mobile, barra di prenotazione */
+.testata{position:sticky;top:0;z-index:5;background:var(--carta);border-bottom:var(--filo) solid var(--nero)}
+.testata .riga{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--margine)}
+.logo{display:block;width:clamp(6.5rem,10vw,8.5rem)}
+.logo img{width:100%}
+.testata nav ul{display:flex;gap:var(--s5);list-style:none;margin:0;padding:0}
+.testata nav a{text-decoration:none;font-weight:var(--peso-piatto)}
+.testata nav a:hover,.testata nav a[aria-current=page]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.sommario{display:none;position:relative}
+.sommario summary{min-height:44px;display:flex;align-items:center;font-weight:var(--peso-piatto);cursor:pointer;list-style:none;border:var(--filo) solid var(--nero);padding:0 .9rem}
+.sommario summary::-webkit-details-marker{display:none}
+.sommario ol{position:absolute;right:0;top:calc(100% + var(--s2));background:var(--carta);border:var(--filo) solid var(--nero);margin:0;padding:var(--s1) var(--s4);list-style:none;width:16rem}
+.sommario a{display:block;padding:.65rem 0;font-weight:var(--peso-piatto);text-decoration:none}
+.barra-prenota{display:none}
+@media(max-width:760px){
+  .testata nav,.testata .riga>.btn{display:none}
+  .sommario{display:block}
+  .barra-prenota{display:grid;grid-template-columns:1fr auto;gap:var(--s2);position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--carta);border-top:var(--filo) solid var(--nero);padding:var(--s2) max(var(--s4),env(safe-area-inset-left)) max(var(--s2),env(safe-area-inset-bottom))}
+}
+
+/* Contenitori */
+.colonna{width:min(var(--colonna),100% - 2.5rem);margin-inline:auto}
+.larga{width:min(var(--larga),100% - 2.5rem);margin-inline:auto}
+
+/* ---------- 5. Movimento ridotto ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

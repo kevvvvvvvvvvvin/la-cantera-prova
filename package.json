@@ -1,0 +1,29 @@
+{
+  "name": "la-cantera-sito",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sito ufficiale di La Cantera, bistrot e cocktail bar a Cesena. Export statico Next.js.",
+  "scripts": {
+    "dev": "next dev",
+    "dev:emblema": "node script/con-versione.mjs emblema npx next dev -p 3001",
+    "prebuild": "node script/contenuti-cms.mjs",
+    "build": "next build && node script/segmenti.mjs",
+    "build:corsivo": "node script/con-versione.mjs corsivo npm run build",
+    "build:emblema": "node script/con-versione.mjs emblema npm run build",
+    "anteprima": "node script/anteprima.mjs",
+    "controlla": "tsc --noEmit",
+    "prova-orari": "node script/prova-orari.mjs"
+  },
+  "engines": { "node": ">=20.9.0" },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

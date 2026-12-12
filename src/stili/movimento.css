@@ -1,0 +1,90 @@
+/* =========================================================================
+   La Cantera · sistema di movimento (fase 08)
+   Un solo linguaggio: la penna e lo stop motion dei disegni del locale.
+   Niente comparse allo scorrimento, parallax, intro o scroll hijacking (DESIGN.md §9).
+   Solo transform, opacity e clip-path. Con "riduci movimento" tutto resta fermo
+   (regola finale di cantera.css) e i contenuti sono comunque tutti visibili.
+   ========================================================================= */
+
+/* Tratto a penna: la stessa sottolineatura della firma, riusata dai collegamenti */
+:root{--tratto-penna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 4c25 1 60 2 92 1 9 0 16 0 22 1 2 0 3 2 1 3' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* ---------- 1. La firma scritta a penna (una volta per visita) ----------
+   Il logo corsivo si scrive da sinistra a destra, poi la sottolineatura di
+   "da bere e da mangiare". La classe .prima-visita la mette lo script in <head>
+   solo alla prima pagina della sessione e la toglie a fine animazione.
+   Il logo è dipinto subito per intero (è l'elemento LCP): a scriverlo è un foglio
+   bianco sopra di lui che si ritira verso destra, solo con transform.
+   La scrittura parte quando l'immagine della copertina è arrivata (.caricata),
+   così su rete lenta non finisce prima che il logo ci sia. Tutto dentro
+   no-preference: con "riduci movimento" non c'è nessuno stato di attesa. */
+@keyframes scrivi{from{clip-path:inset(-10% 94% -10% -2%)}to{clip-path:inset(-10% -2% -10% -2%)}}
+@keyframes ritira{from{transform:scaleX(.94)}to{transform:scaleX(0)}}
+.logo-scritto{position:relative;display:block;width:min(56rem,88vw)}
+.logo-scritto .logo-g{width:100%}
+.logo-scritto::after{content:"";position:absolute;inset:-6% -2%;background:var(--carta);transform-origin:right;transform:scaleX(0);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .prima-visita .logo-scritto::after{transform:scaleX(.94)}
+  .prima-visita .logo-scritto:has(.logo-g.caricata)::after{animation:ritira var(--firma) var(--scrittura) both}
+  .prima-visita :is(.copertina,.copertina-em) .firma::after{clip-path:inset(-10% 94% -10% -2%)}
+  .prima-visita .copertina:has(img.caricata) .firma::after{animation:scrivi calc(var(--firma) * .5) var(--scrittura) calc(var(--firma) * .75) both}
+  .prima-visita .copertina-em:has(img.caricata) .firma::after{animation:scrivi calc(var(--firma) * .5) var(--scrittura) 120ms both}
+  .prima-visita .copertina-em:has(img.caricata) .firma.dx::after{animation-delay:calc(120ms + var(--firma) * .3)}
+}
+
+/* ---------- 2. Collegamenti della testata: il tratto di penna al passaggio ----------
+   Sostituisce la sottolineatura tipografica: si disegna da sinistra (200 ms) sulla
+   voce indicata, resta fisso sulla pagina corrente. Solo con mouse o trackpad. */
+.testata .nav-principale a{position:relative;text-decoration:none}
+.testata .nav-principale a::after{content:"";position:absolute;left:-.15em;right:-.3em;bottom:-.35em;height:.45em;background:var(--tratto-penna) no-repeat center/100% 100%;clip-path:inset(0 100% 0 0);transition:clip-path var(--tratto) var(--uscita)}
+.testata .nav-principale a[aria-current=page]::after{clip-path:inset(0)}
+.testata .nav-principale a:hover,.testata .nav-principale a[aria-current=page]{text-decoration:none}
+@media(hover:hover) and (pointer:fine){.testata .nav-principale a:hover::after{clip-path:inset(0)}}
+.testata .nav-principale a:focus-visible::after{clip-path:inset(0)}
+
+/* ---------- 3. Pulsanti: risposta al tocco ---------- */
+.btn{transition:background var(--rapido) var(--curva),color var(--rapido) var(--curva),transform 100ms var(--uscita)}
+.btn:active{transform:translateY(1px) scale(.985)}
+
+/* ---------- 4. Sommario mobile: si apre dal pulsante ----------
+   Dall'angolo del pulsante, 180 ms; chiusura istantanea (azione frequente). */
+.sommario[open] ol{transform-origin:top right;transition:opacity 180ms var(--uscita),transform 180ms var(--uscita)}
+@starting-style{.sommario[open] ol{opacity:0;transform:translateY(-4px) scale(.97)}}
+
+/* ---------- 5. Cambio di pagina ----------
+   Dopo un collegamento interno il contenuto entra con una dissolvenza breve e un
+   piccolo spostamento; il numero del folio nel piè di pagina cambia per ultimo,
+   come un timbro. Al primo caricamento nulla si muove (il contenuto è subito lì). */
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+@keyframes timbro{from{opacity:0;transform:scale(.8) rotate(-12deg)}}
+.entra{animation:entra var(--entrata) var(--uscita) both}
+.timbro{animation:timbro 180ms var(--uscita) 120ms both}
+
+/* ---------- 6. Disegni in caricamento: niente comparsa a scatto ----------
+   I disegni caricati in differita sfumano in 200 ms invece di comparire di colpo
+   sul bianco. Le foto no: arrivano sul loro fondo grana, che fa già da segnaposto.
+   La classe .caricata la mette lo script in <head> all'evento load (o error):
+   senza JavaScript i disegni sono sempre visibili. */
+.js img.disegno[loading=lazy]{transition:opacity 200ms var(--uscita)}
+.js img.disegno[loading=lazy]:not(.caricata){opacity:0}
+
+/* ---------- 7. Disegni: stop motion ----------
+   Il tremolio (cantera.css) si ferma quando il disegno è fuori schermo
+   (componente Movimento) e quando chi visita preme "ferma i disegni". */
+.disegno.fuori,.fermo .disegno,.fermo .sequenza{animation-play-state:paused}
+
+/* Sequenza dell'omino in poltrona: quattro pose dal video del locale (v3),
+   con i tempi originali (tre pose brevi, una lunga). */
+.sequenza{display:block;aspect-ratio:294/275;background-repeat:no-repeat;background-size:400% 100%;animation:poltrona 730ms steps(1) infinite}
+@keyframes poltrona{0%{background-position:0 0}18%{background-position:33.333% 0}36%{background-position:66.667% 0}54%{background-position:100% 0}}
+
+/* Comando per fermare i disegni (WCAG 2.2.2): nel piè di pagina. Etichetta fissa,
+   lo stato lo dice aria-pressed (losanga piena quando i disegni sono fermi).
+   Con "riduci movimento" i disegni sono già fermi: il comando non serve. */
+.ferma{background:none;border:0;padding:.6rem 0;min-height:44px;font:inherit;font-size:var(--t-nota);text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit}
+.ferma[aria-pressed=true]::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.5em;background:currentColor;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@media(prefers-reduced-motion:reduce){.ferma{display:none}}
+
+/* Clip del locale (fase 09, richiesta del committente): in bianco e nero come le foto */
+.video-loop{display:block;width:100%;object-fit:cover;background:var(--grana);filter:grayscale(1) contrast(1.05)}
+.video-sera{aspect-ratio:3/4}
