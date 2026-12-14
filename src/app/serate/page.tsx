@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { mostre } from "@/contenuti/serate";
 import { locale } from "@/contenuti";
 import { Esterno } from "@/components/Collegamenti";
 import { Folio } from "@/components/Folio";
@@ -24,7 +24,27 @@ function DatiEventi() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(futuri).replace(/</g, "\\u003c") }} />;
 }
 
+function ListaMostre({ voci }: { voci: typeof mostre }) {
+  return (
+    <ul className="eventi">
+      {voci.map((mostra) => (
+        <li key={mostra.data + mostra.artista}>
+          <time className="quando" dateTime={mostra.data}>{mostra.data.split("-").reverse().join(".")}</time>
+          <h3>{mostra.artista}</h3>
+          {mostra.titolo && <p>{mostra.titolo}</p>}
+          {mostra.post && (
+            <Esterno href={mostra.post}>
+              vedi il post su instagram<span className="vh"> di {mostra.artista}</span>
+            </Esterno>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Serate() {
+  const archivio = [...mostre].sort((a, b) => b.data.localeCompare(a.data));
   return (
     <>
       <Testa titolo="le serate" sotto="cibo, cocktail, musica dal vivo, dj set e mostre." disegno="tavolata" />
@@ -45,11 +65,16 @@ export default function Serate() {
       </section>
       <section className="colonna spazio" aria-labelledby="t-ar">
         <h2 className="tit" id="t-ar">archivio delle mostre</h2>
-        <p className="manca">l&apos;archivio di particol&apos;arte (artisti, date, immagini) richiede il materiale e il consenso degli artisti.</p>
-        <p className="azioni" style={{ marginTop: "var(--s6)" }}>
-          <Link className="btn" href="/prenota/">prenota per stasera</Link>
-          <Esterno className="btn vuoto" href={locale.instagram}>segui su instagram</Esterno>
-        </p>
+        <ListaMostre voci={archivio.slice(0, 3)} />
+        {archivio.length > 3 && (
+          <details className="archivio-mostre">
+            <summary className="btn vuoto">
+              <span className="apri">mostra le precedenti</span>
+              <span className="chiudi">nascondi le precedenti</span>
+            </summary>
+            <ListaMostre voci={archivio.slice(3)} />
+          </details>
+        )}
       </section>
     </>
   );

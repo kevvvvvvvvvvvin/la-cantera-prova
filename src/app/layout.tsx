@@ -5,7 +5,6 @@ import { Testata } from "@/components/Testata";
 import { Piede } from "@/components/Piede";
 import { comunicazioni, URL_SITO } from "@/contenuti";
 import { Avvisi } from "@/components/Avvisi";
-import { Consenso } from "@/components/Consenso";
 import { GSC_VERIFICA, SITO_DI_PROVA } from "@/lib/misure";
 import { oggiACesena } from "@/lib/date";
 import { datiStrutturati } from "@/lib/seo";
@@ -61,7 +60,6 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Transizione>{children}</Transizione>
         </main>
         <DisegniVisibili />
-        <Consenso />
         <Piede />
       </body>
     </html>

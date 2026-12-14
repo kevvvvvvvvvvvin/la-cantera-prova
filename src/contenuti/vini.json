@@ -1,0 +1,177 @@
+[
+  {
+    "id": "bolle",
+    "vini": [
+      {
+        "nome": "PROSECCO TREVISO",
+        "dettagli": "Glera ◊ 11% vol ◊ Colori ◊ Veneto",
+        "prezzo": "20,00"
+      },
+      {
+        "nome": "BLANC DE NOIR",
+        "dettagli": "Sangiovese ◊ Metodo classico, extra brut ◊ 12% vol ◊ Tenuta Santa Lucia ◊ Romagna",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "VERSAME",
+        "dettagli": "Sangiovese ancestrale ◊ 11,5% vol ◊ Tenuta Santa Lucia ◊ Romagna",
+        "prezzo": "22,00"
+      },
+      {
+        "nome": "LE VEDUTE",
+        "dettagli": "Chardonnay ◊ Franciacorta DOCG Riserva ◊ 12% vol ◊ Lombardia",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "ARTIO ROSÉ",
+        "dettagli": "Chardonnay, Pinot nero ◊ Metodo classico, brut millesimato ◊ 13% vol ◊ Marchesine ◊ Lombardia",
+        "prezzo": "42,00"
+      },
+      {
+        "nome": "FRANCIACORTA PAS DOSÉ",
+        "dettagli": "Chardonnay ◊ 13% vol ◊ San Cristoforo ◊ Lombardia",
+        "prezzo": "56,00"
+      },
+      {
+        "nome": "METHIUS RARE",
+        "dettagli": "Chardonnay, Pinot nero ◊ 12,5 % vol ◊ Dorigati ◊ Trentino",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "SANSEVÉ",
+        "dettagli": "Blanc de blancs ◊ Metodo classico, Satèn ◊ 13% vol ◊ Monte Rossa ◊ Lombardia",
+        "prezzo": "48,00"
+      },
+      {
+        "nome": "VILLAMONT CRÉMANT DE BOURGOGNE",
+        "dettagli": "Blanc de blancs ◊ 12% vol ◊ Henri de Villamont ◊ Borgogna, Francia",
+        "prezzo": "32,00"
+      }
+    ]
+  },
+  {
+    "id": "bianchi",
+    "vini": [
+      {
+        "nome": "BRO",
+        "dettagli": "Trebbiano ◊ 12,5% vol. ◊ Noelia Ricci ◊ Romagna",
+        "prezzo": "22,00"
+      },
+      {
+        "nome": "VERDICCHIO DEI CASTELLI DI JESI DOC CLASSICO VILLA BIANCHI",
+        "dettagli": "12,5% vol ◊ Umani e Ronchi ◊ Marche",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "MÜLLER THURGAU",
+        "dettagli": "12% vol ◊ Roeno ◊ Roberta Fugatti ◊ Südtirol",
+        "prezzo": "26,00"
+      },
+      {
+        "nome": "SOAVE CLASSICO DOC",
+        "dettagli": "12% vol ◊ Inama ◊ Veneto",
+        "prezzo": "26,00"
+      },
+      {
+        "nome": "LUGANA DOC",
+        "dettagli": "13% vol ◊ Zenato ◊ Lombardia",
+        "prezzo": "26,00"
+      },
+      {
+        "nome": "PUCK BIANCO",
+        "dettagli": "Malvasia, Chardonnay ◊ 14% vol ◊ Luretta ◊ Romagna",
+        "prezzo": "22,00"
+      },
+      {
+        "nome": "SIVI PINOT",
+        "dettagli": "Pinot grigio ◊ 13% vol ◊ Dolfo ◊ Slovenia",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "VINNAE",
+        "dettagli": "Ribolla gialla ◊ 12,5% vol ◊ Jermann ◊ Venezia Giulia",
+        "prezzo": "36,00"
+      },
+      {
+        "nome": "IL TORNESE, LE ORIGINI",
+        "dettagli": "Chardonnay ◊ 14% vol ◊ Drei Donà ◊ Romagna",
+        "prezzo": "38,00"
+      }
+    ]
+  },
+  {
+    "id": "rossi",
+    "vini": [
+      {
+        "nome": "PUCK",
+        "dettagli": "Pinot nero ◊ 13,5% vol ◊ Luretta ◊ Romagna",
+        "prezzo": "26,00"
+      },
+      {
+        "nome": "CENTUPLO",
+        "dettagli": "Centesimino ◊ 14% vol ◊ Tenuta Santa Lucia ◊ Romagna",
+        "prezzo": "22,00"
+      },
+      {
+        "nome": "IL SANGIOVESE",
+        "dettagli": "Sangiovese ◊ 13,5% vol ◊ Noelia Ricci ◊ Romagna",
+        "prezzo": "22,00"
+      },
+      {
+        "nome": "JUNGANO",
+        "dettagli": "Aglianico ◊ 14,5% vol ◊ San Salvatore ◊ Campania",
+        "prezzo": "36,00"
+      },
+      {
+        "nome": "DOLCETTO D’ALBA",
+        "dettagli": "13,5% vol ◊ Bovio Gianfranco ◊ Piemonte",
+        "prezzo": "26,00"
+      },
+      {
+        "nome": "IL PATURNO",
+        "dettagli": "Primitivo ◊ 14% vol ◊ Barsento ◊ Puglia",
+        "prezzo": "32,00"
+      },
+      {
+        "nome": "CILIEGIO – SANCTA ANNA",
+        "dettagli": "Lagrein, Schiava ◊ 13% vol ◊ Aichholz ◊ Südtirol",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "SASSIGNOLO",
+        "dettagli": "Sangiovese Riserva ◊ 14,5% vol ◊ Tenuta Santa Lucia ◊ Romagna",
+        "prezzo": "36,00"
+      },
+      {
+        "nome": "VALPOLICELLA",
+        "dettagli": "Corvina, Corvinone, Croatina e Rondinella ◊ 12,5% vol ◊ Pasqua ◊ Veneto",
+        "prezzo": "26,00"
+      },
+      {
+        "nome": "ROSA DEI FRATI",
+        "dettagli": "Marzemino, Sangiovese, Barbera ◊ 12,5% vol ◊ Ca’ dei Frati ◊ Lombardia",
+        "prezzo": "26,00"
+      }
+    ]
+  },
+  {
+    "id": "dolci",
+    "vini": [
+      {
+        "nome": "FIOREMIO",
+        "dettagli": "Primitivo ◊ 17% vol ◊ Luca Attanasio ◊ Puglia",
+        "prezzo": "20,00"
+      },
+      {
+        "nome": "ROMAGNA ALBANA PASSITO",
+        "dettagli": "Albana ◊ 14% vol ◊ Massellina ◊ Romagna",
+        "prezzo": "28,00"
+      },
+      {
+        "nome": "PRIMOBACIO",
+        "dettagli": "Moscato ◊ 5% vol ◊ Scagliola ◊ Piemonte",
+        "prezzo": "22,00"
+      }
+    ]
+  }
+]

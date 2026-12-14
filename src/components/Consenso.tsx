@@ -183,7 +183,6 @@ export function Consenso() {
       else if (href.includes("maps.google")) traccia("clic_indicazioni", { punto: dove });
       else if (href.includes("instagram.com")) traccia("clic_instagram", { punto: dove });
       else if (el.closest('[aria-label="servizio"]')) traccia("scelta_servizio", { valore: el.textContent?.trim() });
-      else if (el.closest('[aria-label="vista del menu"]')) traccia("scelta_vista_menu", { valore: el.textContent?.trim() });
       else if (el.closest(".indice")) traccia("sezione_menu", { sezione: el.textContent?.trim(), interesse: "cibo" });
     };
     document.addEventListener("click", clic, { capture: true });

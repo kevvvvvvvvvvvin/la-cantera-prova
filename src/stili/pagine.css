@@ -66,11 +66,10 @@ main{display:block}
 
 /* ---------- Stati calcolati prima del disegno della pagina ----------
    Lo script in <head> imposta su <html>: data-servizio (p/c), data-fascia
-   (indice degli orari di oggi), data-ora (aperto/prima/chiuso) e data-vista.
-   Senza JavaScript valgono cena e vista a pagine, la frase sull'orario non compare
+   (indice degli orari di oggi), data-ora (aperto/prima/chiuso).
+   Senza JavaScript vale la cena, la frase sull'orario non compare
    e i pulsanti del menu sono nascosti. */
 html:not([data-servizio=p]) .solo-p,html[data-servizio=p] .solo-c{display:none!important}
-html[data-vista=elenco] .piatti-vista,html:not([data-vista=elenco]) .listino-menu{display:none}
 .fascia{display:none}
 html[data-fascia="0"] .fascia-0,html[data-fascia="1"] .fascia-1,html[data-fascia="2"] .fascia-2{display:inline}
 html:not([data-ora=aperto]) .se-aperto,html:not([data-ora=prima]) .se-prima{display:none}
@@ -78,7 +77,6 @@ html:not([data-ora=aperto]):not([data-ora=prima]) .se-stato{display:none}
 .orari .vh.fascia{display:none}
 html[data-fascia="0"] .orari .vh.fascia-0,html[data-fascia="1"] .orari .vh.fascia-1,html[data-fascia="2"] .orari .vh.fascia-2{display:inline}
 html:not(.js) .comandi .scelta{display:none}
-html[data-vista=elenco] .v-pagine,html:not([data-vista=elenco]) .v-elenco{display:none}
 html[data-fascia="0"] .orari .f-0,html[data-fascia="1"] .orari .f-1,html[data-fascia="2"] .orari .f-2{font-weight:var(--peso-titolo)}
 
 /* ---------- Versione "emblema" (come la prima) ---------- */
@@ -99,8 +97,6 @@ html[data-fascia="0"] .orari .f-0,html[data-fascia="1"] .orari .f-1,html[data-fa
 
 .oggi-frase{font-size:var(--t-sottotitolo);font-weight:var(--peso-piatto)}
 
-/* menu: titoli della vista elenco (h2 per la struttura, aspetto da h3 del listino) */
-.listino .listino-tit{font-size:var(--t-testo);font-weight:var(--peso-titolo);margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:var(--filo) solid var(--nero)}
 .pani{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:center;margin:var(--s6) 0 0}
 
 /* home: momenti della giornata solo con il nome (richiesta del committente) */
@@ -130,3 +126,8 @@ html[data-fascia="0"] .orari .f-0,html[data-fascia="1"] .orari .f-1,html[data-fa
 .consenso-scelte{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
 .consenso-chiudi{position:absolute;top:var(--s1);right:var(--s1);width:44px;height:44px;background:none;border:0;font:inherit;font-size:24px;line-height:1;cursor:pointer;color:inherit}
 @media(max-width:760px){.consenso{bottom:calc(var(--s4) + 4.5rem)}}
+
+.archivio-mostre{margin-top:var(--s5)}
+.archivio-mostre summary{display:flex;width:fit-content;margin-inline:auto;list-style:none}
+.archivio-mostre summary::-webkit-details-marker{display:none}
+.archivio-mostre:not([open]) .chiudi,.archivio-mostre[open] .apri{display:none}

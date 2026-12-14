@@ -28,10 +28,6 @@ export default function Noi() {
       <section className="colonna" aria-labelledby="t-luogo">
         <h2 className="tit" id="t-luogo">tra i due teatri</h2>
         <SchemaTeatri />
-        <p>
-          siamo in piazza mario guidazzi, tra il teatro bonci e il teatro verdi. dal settembre 2023 il locale è più grande e il
-          dehors occupa la piazza (fonte: stampa locale; dettagli da confermare con il locale).
-        </p>
       </section>
       <section className="colonna spazio" aria-labelledby="t-casa">
         <h2 className="tit" id="t-casa">fatto in casa</h2>
@@ -50,7 +46,6 @@ export default function Noi() {
           in spagnolo la cantera è il vivaio di una squadra: chi cresce in casa. come le nostre paste e il nostro pane. e i dolci
           scendono in campo in formazione: mès que un bar.
         </p>
-        <p className="nota">testo da confermare con il locale</p>
       </section>
     </>
   );

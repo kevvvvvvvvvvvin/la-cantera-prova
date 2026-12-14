@@ -1,77 +1,64 @@
+import Link from "next/link";
 import { Testa } from "@/components/Testa";
-import { PreferenzeCookie } from "@/components/Consenso";
-import { CLARITY_ID, GA4_ID, SERVE_CONSENSO } from "@/lib/misure";
-import { fotoHome } from "@/contenuti";
+import { Titolare } from "@/components/Titolare";
 
-const FOTO_DAL_CMS = fotoHome.some((f) => f.src.startsWith("https://"));
+export const metadata = { title: "Cookie", description: "Cookie e preferenze del sito di La Cantera, Cesena.", robots: { index: false } };
 
-export const metadata = { title: "Cookie", description: "Informativa cookie del sito di La Cantera, Cesena.", robots: { index: false } };
-
-/**
- * Descrive ciò che il sito fa davvero, in base agli strumenti configurati al build.
- * Il testo legale definitivo va validato da un consulente (vedi manca in fondo).
- */
 export default function Cookie() {
   return (
     <>
       <Testa titolo="cookie" />
-      <section className="colonna">
-        <h2 className="tit">cosa ricorda il sito</h2>
-        <p>
-          senza chiederti nulla, il sito non imposta cookie. i caratteri sono ospitati sul sito;{" "}
-          {FOTO_DAL_CMS
-            ? "alcune foto arrivano dal servizio di immagini del nostro gestionale dei contenuti (sanity, cdn.sanity.io)."
-            : "anche le immagini."} nella memoria del tuo browser ricorda solo tre scelte che fai tu, che non escono mai dal tuo dispositivo: se preferisci il
-          menu a pagine o a elenco, se hai fermato il movimento, e la tua risposta sulle statistiche.
-        </p>
-
-        <h2 className="tit spazio">statistiche, solo con il tuo consenso</h2>
-        {SERVE_CONSENSO ? (
-          <>
-            <p>se accetti, per capire come viene usato il sito (pagine viste, clic su prenota, telefono e indicazioni) usiamo:</p>
-            <ul className="elenco">
-              {GA4_ID && (
-                <li>
-                  <div>
-                    google analytics 4 (google ireland)
-                    <small>
-                      cookie statistici, indirizzo ip anonimizzato da google, nessun uso pubblicitario.{" "}
-                      <a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener noreferrer">
-                        informativa di google<span className="vh"> (si apre in una nuova scheda)</span>
-                      </a>
-                    </small>
-                  </div>
-                </li>
-              )}
-              {CLARITY_ID && (
-                <li>
-                  <div>
-                    microsoft clarity
-                    <small>
-                      mappe dei clic e dello scorrimento, senza registrare ciò che scrivi.{" "}
-                      <a href="https://learn.microsoft.com/clarity/setup-and-installation/cookie-list" target="_blank" rel="noopener noreferrer">
-                        cookie di clarity<span className="vh"> (si apre in una nuova scheda)</span>
-                      </a>
-                    </small>
-                  </div>
-                </li>
-              )}
-            </ul>
-            <p className="spazio">
-              puoi cambiare idea quando vuoi: <PreferenzeCookie />
-            </p>
-          </>
-        ) : (
-          <p>al momento il sito non usa strumenti di statistica.</p>
-        )}
-
-        <h2 className="tit spazio">prenotazioni</h2>
-        <p>
-          il modulo di prenotazione è un servizio di pienissimo e si apre sul suo sito, con la sua informativa e i suoi cookie (per
-          esempio la protezione anti-spam).
-        </p>
-        <p className="manca">testo legale definitivo (titolare, durata dei cookie, basi giuridiche) da validare con un consulente prima della pubblicazione.</p>
-      </section>
+      <div className="colonna">
+        <section className="blocco">
+          <h2 className="tit">cosa ricorda il sito</h2>
+          <p>
+            Il browser ricorda quando apri il sito per la prima volta in una scheda.
+            Così, se torni alla home dopo aver sfogliato il menu, la firma non si anima di nuovo.
+            Se scegli «ferma il movimento» in fondo alla pagina, ritrovi i disegni e i video fermi anche alla visita successiva.
+          </p>
+          <p>
+            Il sito di La Cantera non installa cookie. Per queste due funzioni usa la memoria del browser.
+            I valori restano sul tuo dispositivo e non vengono inviati al ristorante.
+          </p>
+        </section>
+        <section className="blocco">
+          <h2 className="tit">quanto dura la memoria</h2>
+          <dl className="dati">
+            <div>
+              <dt>animazione iniziale</dt>
+              <dd>La voce «cantera-visita» viene salvata nella memoria di sessione (sessionStorage).
+                Dura per la sessione della scheda e di norma si cancella quando la chiudi.</dd>
+            </div>
+            <div>
+              <dt>ferma il movimento</dt>
+              <dd>La voce «cantera-disegni» viene salvata nella memoria locale (localStorage) solo quando
+                attivi il comando. Non ha una scadenza automatica. Per cancellarla, premi di nuovo
+                «ferma il movimento» oppure elimina i dati del sito dal browser.</dd>
+            </div>
+          </dl>
+          <p>Puoi bloccare la memoria del sito nelle impostazioni del browser.
+            Potresti rivedere l’animazione o dover ripetere la tua scelta.</p>
+        </section>
+        <section className="blocco">
+          <h2 className="tit">perché usiamo la memoria</h2>
+          <p>
+            Queste funzioni tecniche servono a mantenere la continuità della navigazione e ad applicare
+            la tua scelta sul movimento. Per la memorizzazione strettamente necessaria al servizio richiesto
+            si applica l’art. 122, comma 1, del Codice privacy (d.lgs. 196/2003), che consente l’uso senza
+            consenso preventivo. Per i dati personali di navigazione, le finalità e le basi giuridiche
+            sono indicate nell’<Link href="/privacy/">informativa privacy</Link>.
+          </p>
+        </section>
+        <section className="blocco">
+          <h2 className="tit">quando segui un link</h2>
+          <p>
+            Per prenotare apri il modulo di Pienissimo. Per le indicazioni stradali o i post del locale
+            apri Google Maps o Instagram. Questi servizi gestiscono i propri cookie secondo le informative
+            disponibili sulle rispettive pagine.
+          </p>
+        </section>
+        <Titolare />
+      </div>
     </>
   );
 }

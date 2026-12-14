@@ -1,9 +1,10 @@
 "use client";
 
+import { Esterno } from "./Collegamenti";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Evento } from "@/contenuti/tipi";
-import { dataEstesa, oggiACesena } from "@/lib/date";
+import { oggiACesena } from "@/lib/date";
 
 /**
  * Prossime serate, dal CMS. Come per gli avvisi, il browser toglie quelle passate
@@ -30,13 +31,18 @@ export function Eventi({ voci, oggiAlBuild, instagram }: { voci: Evento[]; oggiA
         <li key={e.data + e.titolo}>
           <p className="quando">
             <time dateTime={e.ora ? `${e.data}T${e.ora}` : e.data}>
-              {dataEstesa(e.data)}
+              {e.data.split("-").reverse().join(".")}
               {e.ora && `, ${e.ora}`}
             </time>
             {e.tipo && <span> · {e.tipo}</span>}
           </p>
-          <h3>{e.titolo}</h3>
+          <h3 style={{ textTransform: "none" }}>{e.titolo}</h3>
           {e.descrizione && <p>{e.descrizione}</p>}
+          {e.post && (
+            <Esterno href={e.post}>
+              vedi il post su instagram<span className="vh"> di {e.titolo}</span>
+            </Esterno>
+          )}
           {e.prenotabile && (
             <Link className="btn vuoto" href="/prenota/" data-traccia="clic_prenota" data-punto="evento">
               prenota per questa sera

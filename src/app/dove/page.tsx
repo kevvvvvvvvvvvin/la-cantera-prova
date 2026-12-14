@@ -20,12 +20,9 @@ export default function Dove() {
             <div><dt>indirizzo</dt><dd>piazza mario guidazzi 5<br />47521 cesena (fc)</dd><dd><LinkMappa>indicazioni su google maps</LinkMappa></dd></div>
             <div><dt>orari</dt><Orari /></div>
             <div><dt>telefono</dt><dd><LinkTelefono /></dd></div>
-            <div><dt>email</dt><dd>da confermare</dd></div>
-            <div><dt>servizi</dt><dd>dehors sulla piazza; opzioni vegetariane, vegane e senza glutine e cani ammessi: da confermare con il locale</dd></div>
           </dl>
           <Immagine src="/img/foto/facciata.webp" alt="La balaustra della facciata di un teatro sulla piazza" sizes="(max-width: 760px) 100vw, 22rem" />
         </div>
-        <p className="nota spazio">la mappa si apre in google maps solo se tocchi il link: il sito non carica servizi esterni.</p>
       </section>
     </>
   );

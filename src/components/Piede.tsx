@@ -8,7 +8,6 @@ import { Esterno, LinkTelefono } from "./Collegamenti";
 import { Folio } from "./Folio";
 import { OggiAperti } from "./Stato";
 import { FermaDisegni, useDopoIlPrimo } from "./Movimento";
-import { PreferenzeCookie } from "./Consenso";
 
 /** Piè di pagina con il folio numerato della pagina, dati pratici e note legali. */
 export function Piede() {
@@ -43,7 +42,7 @@ export function Piede() {
               <Link href="/privacy/">privacy</Link> · <Link href="/cookie/">cookie</Link>
             </p>
             <p className="piccolo">p. iva {locale.partitaIva}</p>
-            <p><FermaDisegni /> <PreferenzeCookie /></p>
+            <p><FermaDisegni /></p>
           </div>
         </div>
       </footer>
@@ -51,7 +50,6 @@ export function Piede() {
         <Link className="btn" href="/prenota/">
           prenota un tavolo
         </Link>
-        <LinkTelefono className="btn vuoto">chiama</LinkTelefono>
       </div>
     </>
   );

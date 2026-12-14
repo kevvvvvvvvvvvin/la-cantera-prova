@@ -1,3 +1,4 @@
+import { CartaVini } from "@/components/CartaVini";
 import { dolci, menu, pane } from "@/contenuti";
 import { locale } from "@/contenuti";
 import { Immagine } from "@/components/Immagine";
@@ -48,17 +49,17 @@ export default function Menu() {
             <ul className="indice">
               {menu.map((s) => (
                 <li key={s.id} className={classeServizio(s.servizio)}>
-                  <a className="v-pagine" href={`#${s.id}`}>{s.titolo}</a>
-                  <a className="v-elenco" href={`#elenco-${s.id}`}>{s.titolo}</a>
+                  <a href={`#${s.id}`}>{s.titolo}</a>
                 </li>
               ))}
               <li><a href={`#${dolci.id}`}>i dolci</a></li>
+              <li><a href="#canta-dei-vini">canta dei vini</a></li>
               <li><a href={`#${pane.id}`}>il pane</a></li>
             </ul>
           </nav>
         </div>
 
-        <div className="piatti-vista">
+        <div>
           {menu.map((s) => (
             <section key={s.id} className={cl("blocco", classeServizio(s.servizio))} id={s.id} aria-labelledby={`h-${s.id}`}>
               <h2 className="tit" id={`h-${s.id}`}>{s.titolo}</h2>
@@ -78,23 +79,6 @@ export default function Menu() {
           ))}
         </div>
 
-        <div className="listino listino-menu">
-          {menu.map((s) => (
-            <section key={s.id} id={`elenco-${s.id}`} className={classeServizio(s.servizio)} aria-labelledby={`e-${s.id}`}>
-              <h2 id={`e-${s.id}`} className="listino-tit">{s.titolo}</h2>
-              <ul>
-                {s.piatti.map((p) => (
-                  <li key={p.nome} className={classeServizio(p.servizio)}>
-                    <span>{p.nome}</span>
-                    <span>{p.prezzo ? euro(p.prezzo) : ""}</span>
-                  </li>
-                ))}
-              </ul>
-              {s.nota && <p className="nota" style={{ textAlign: "left" }}>{s.nota}</p>}
-            </section>
-          ))}
-        </div>
-
         <section className="blocco" id={dolci.id} aria-labelledby="t-dolci">
           <h2 className="tit" id="t-dolci">mès que un bar</h2>
           <p style={{ textAlign: "center", margin: "-1rem 0 var(--s6)" }}>i dolci, in formazione</p>
@@ -110,14 +94,18 @@ export default function Menu() {
           <p className="nota">{dolci.nota}</p>
         </section>
 
+        <div className="blocco">
+          <CartaVini Titolo="h2" />
+        </div>
+
         <section className="blocco" id={pane.id} aria-labelledby="t-pane">
           <h2 className="tit" id="t-pane">il pane</h2>
           <p style={{ textAlign: "center" }}><span className="cartiglio">{pane.nota}</span></p>
           <div className="striscia" style={{ marginTop: "var(--s6)" }}>
-            <Immagine className="disegno" src="/img/disegni/pane-1.png" alt="Vignetta 1: l'omino stringe una pagnotta davanti al forno" />
+            <Immagine className="disegno vignetta-1" src="/img/disegni/pane-1.png" alt="Vignetta 1: l'omino stringe una pagnotta davanti al forno" />
             <Immagine className="disegno" src="/img/disegni/pane-2.png" alt="Vignetta 2: l'omino inforna il pane" />
             <Immagine className="disegno" src="/img/disegni/pane-3.png" alt="Vignetta 3: il pane esce dal forno" />
-            <Immagine className="disegno" src="/img/disegni/pane-4.png" alt="Vignetta 4: l'omino, soddisfatto, mostra il pane" />
+            <Immagine className="disegno vignetta-4" src="/img/disegni/pane-4.png" alt="Vignetta 4: l'omino, soddisfatto, mostra il pane" />
           </div>
           <ul className="pani">
             {pane.piatti.map((p) => <li key={p.nome} className="bolla">{p.nome}</li>)}
@@ -130,7 +118,7 @@ export default function Menu() {
             <span className="solo-c">coperto {locale.coperto.c}</span>
           </p>
           <p>
-            allergeni e intolleranze: chiedete al personale o chiamate il <LinkTelefono /> (elenco da confermare con il locale)
+            allergeni e intolleranze: chiedete al personale o chiamate il <LinkTelefono />
           </p>
         </div>
       </div>

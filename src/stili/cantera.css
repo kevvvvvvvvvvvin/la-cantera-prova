@@ -123,14 +123,6 @@ a:hover{text-decoration-thickness:2px}
 .prezzo{display:flex;justify-content:space-between;align-items:center;max-width:30rem;margin:.35rem auto 0;font-weight:var(--peso-prezzo);font-variant-numeric:tabular-nums}
 .nota{text-align:center;font-size:var(--t-nota);margin:var(--s4) 0 0}
 
-/* Vista elenco (da B): menu scansionabile su due colonne, desktop */
-.listino{columns:2 20rem;column-gap:var(--s7)}
-.listino section{break-inside:avoid;margin-bottom:var(--s6)}
-.listino h3{font-size:var(--t-testo);font-weight:var(--peso-titolo);margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:var(--filo) solid var(--nero)}
-.listino ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
-.listino li{display:grid;grid-template-columns:1fr auto;gap:var(--s4);align-items:baseline}
-.listino li span:last-child{font-weight:var(--peso-piatto);font-variant-numeric:tabular-nums}
-
 /* Momenti della giornata (da B): pranzo, aperitivo, cena, dopo teatro */
 .momenti{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--filo) solid var(--nero)}
 .momenti li{padding:var(--s4) var(--s4) var(--s4) 0}
@@ -172,6 +164,9 @@ a:hover{text-decoration-thickness:2px}
 
 /* Striscia a fumetti 2×2 */
 .striscia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+/* I tratti seguono le proporzioni e il movimento dei disegni trasparenti. */
+.striscia .vignetta-1{background:linear-gradient(#000,#000) 96.6% 85% / 2.3% 79% no-repeat}
+.striscia .vignetta-4{background:linear-gradient(#000,#000) center bottom / 100% 3% no-repeat}
 
 /* Dato da confermare: visibile, mai nascosto */
 .manca{border:var(--filo) dashed var(--nero);padding:var(--s4) var(--s5);font-size:var(--t-nota)}
@@ -194,13 +189,13 @@ a:hover{text-decoration-thickness:2px}
 .sommario{display:none;position:relative}
 .sommario summary{min-height:44px;display:flex;align-items:center;font-weight:var(--peso-piatto);cursor:pointer;list-style:none;border:var(--filo) solid var(--nero);padding:0 .9rem}
 .sommario summary::-webkit-details-marker{display:none}
-.sommario ol{position:absolute;right:0;top:calc(100% + var(--s2));background:var(--carta);border:var(--filo) solid var(--nero);margin:0;padding:var(--s1) var(--s4);list-style:none;width:16rem}
+.sommario ol{max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom));overflow-y:auto;position:absolute;right:0;top:calc(100% + var(--s2));background:var(--carta);border:var(--filo) solid var(--nero);margin:0;padding:var(--s1) var(--s4);list-style:none;width:16rem}
 .sommario a{display:block;padding:.65rem 0;font-weight:var(--peso-piatto);text-decoration:none}
 .barra-prenota{display:none}
 @media(max-width:760px){
   .testata nav,.testata .riga>.btn{display:none}
   .sommario{display:block}
-  .barra-prenota{display:grid;grid-template-columns:1fr auto;gap:var(--s2);position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--carta);border-top:var(--filo) solid var(--nero);padding:var(--s2) max(var(--s4),env(safe-area-inset-left)) max(var(--s2),env(safe-area-inset-bottom))}
+  .barra-prenota{display:grid;grid-template-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--carta);border-top:var(--filo) solid var(--nero);padding:var(--s2) max(var(--s4),env(safe-area-inset-left)) max(var(--s2),env(safe-area-inset-bottom))}
 }
 
 /* Contenitori */

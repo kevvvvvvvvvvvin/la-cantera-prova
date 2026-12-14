@@ -27,7 +27,7 @@ export default function Prenota() {
           <div><dt>orari</dt><Orari /></div>
           <div>
             <dt>gruppi e feste</dt>
-            <dd><span className="manca" style={{ display: "block" }}>contatto e condizioni per gruppi ed eventi privati: da confermare con il locale</span></dd>
+            <dd>per informazioni su gruppi e feste, <LinkTelefono>contattaci al telefono</LinkTelefono>.</dd>
           </div>
         </dl>
       </section>

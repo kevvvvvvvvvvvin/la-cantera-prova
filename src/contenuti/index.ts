@@ -26,7 +26,14 @@ export const dolci = cms.dolci ?? dolciBase;
 export const pane = cms.pane ?? paneBase;
 export const laSera = cms.laSera?.length ? cms.laSera : LA_SERA;
 export const cocktail = cms.cocktail ?? [];
-export const eventi = cms.eventi ?? [];
+export const eventi = cms.eventi ?? [
+  {
+    data: "2026-12-31",
+    titolo: "CANTERA FACTORY 27",
+    descrizione: "consolle by: sushiforbreakfast - Nicola Ceccarelli - Victor Leonardi",
+    post: "https://www.instagram.com/lacantera/p/Dg0YeVViA18/",
+  },
+];
 export const comunicazioni = cms.comunicazioni ?? [];
 
 /** Foto della sezione "in tavola" della home. */

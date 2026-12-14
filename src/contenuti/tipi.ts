@@ -53,6 +53,7 @@ export interface Evento {
   descrizione?: string;
   /** true se ha senso il pulsante "prenota per questa sera". */
   prenotabile?: boolean;
+  post?: string;
 }
 
 /** Avviso in cima al sito (chiusure, ferie, serate speciali), visibile tra due date. */
